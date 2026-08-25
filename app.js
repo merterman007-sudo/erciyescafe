@@ -2,7 +2,7 @@
   {
     id: 'sicak-icecekler',
     title: 'Sıcak İçecekler',
-    photo: 'assets/coffee.jpg',
+    photo: 'assets/category-hot-drinks.jpg',
     items: [
       { name: 'Çay', price: 30 },
       { name: 'Fincan Çay', price: 40 },
@@ -25,7 +25,7 @@
   {
     id: 'soguk-kahve',
     title: 'Soğuk Kahve',
-    photo: 'assets/soguk-kahveler.jpg',
+    photo: 'assets/category-iced-coffee.jpg',
     items: [
       { name: 'Ice Americano', price: 140, note: 'Tek shot espresso, su, buz' },
       { name: 'Ice Latte', price: 140, note: 'Tek shot espresso, süt, buz' }
@@ -34,7 +34,7 @@
   {
     id: 'frozen-milkshake',
     title: 'Frozen & Milkshake',
-    photo: 'assets/dessert2.jpg',
+    photo: 'assets/category-milkshakes.jpg',
     items: [
       { name: 'Frozen', price: 150, note: 'Çilek, mango, böğürtlen' },
       { name: 'Milkshake', price: 150, note: 'Çikolata, muz, vanilya, çilek, mix' }
@@ -43,7 +43,7 @@
   {
     id: 'tatlilar',
     title: 'Tatlılar',
-    photo: 'assets/dessert1.jpg',
+    photo: 'assets/category-desserts.jpg',
     items: [
       { name: 'Magnolia', price: 180, note: 'Çilek, oreo, muz, çikolata' },
       { name: 'Brownie Kek', price: 150, note: 'Sıcak çikolata sosuyla' },
@@ -54,7 +54,7 @@
   {
     id: 'soguk-icecekler',
     title: 'Soğuk İçecekler',
-    photo: 'assets/softdrinks.jpg',
+    photo: 'assets/category-cold-drinks.jpg',
     items: [
       { name: 'Su', price: 30, note: '600 ml' },
       { name: 'Coco-Cola', price: 90, note: 'Cam şişe 330 ml' },
@@ -73,7 +73,7 @@
   {
     id: 'tost-patso',
     title: 'Tost & Patso',
-    photo: 'assets/tostlar-menu.jpg',
+    photo: 'assets/category-toast-patso.jpg',
     items: [
       { name: 'Kaşarlı Tost', price: 180, note: 'Patates ile servis edilir' },
       { name: 'Sucuk Kaşarlı Tost', price: 200, note: 'Patates ile servis edilir' },
@@ -86,7 +86,7 @@
   {
     id: 'gozlemeler',
     title: 'Gözlemeler',
-    photo: 'assets/gozlemeler-menu.jpg',
+    photo: 'assets/category-gozleme.jpg',
     items: [
       { name: 'Kaşarlı Gözleme', price: 230, note: 'Patates ile servis edilir' },
       { name: 'Sucuk-Kaşar Gözleme', price: 230, note: 'Patates ile servis edilir' },
@@ -96,7 +96,7 @@
   {
     id: 'atistirmaliklar',
     title: 'Atıştırmalıklar',
-    photo: 'assets/breakfast.jpg',
+    photo: 'assets/category-snacks.jpg',
     items: [
       { name: 'Patates Kızartması', price: 150 },
       { name: 'Atıştırmalık Tabağı', price: 350, note: 'Soğan halkası, sosis, nugget, patates' },
@@ -107,7 +107,7 @@
   {
     id: 'ana-yemekler-hamburger',
     title: 'Ana Yemekler & Hamburger',
-    photo: 'assets/izgaralar-menu.jpg',
+    photo: 'assets/category-main-dishes.jpg',
     items: [
       { name: 'Et Burger', price: 340, note: 'Yoğurt, dana köfte, cheddar peyniri, yeşillik, domates, burger dip sos, patates kızartması' },
       { name: 'Tavuk Burger', price: 270, note: 'Yoğurt, tavuk burger, sos, soğan halkası, domates, yeşillik, patates kızartması' },
