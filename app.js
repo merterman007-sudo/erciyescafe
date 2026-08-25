@@ -9,8 +9,8 @@ const MENU = [
     {name:'Espresso',price:120},{name:'Double Espresso',price:180},{name:'Latte',price:150},{name:'Cappuccino',price:150}]},
   { id:'soguk-kahveler', title:'Soğuk Kahveler & Serinleten Lezzetler', photo:'assets/category-iced-coffee.jpg', items:[
     {name:'Ice Americano',price:170},{name:'Ice Latte',price:170},{name:'Ice Karamel Latte',price:195},
-    {name:'Milkshake',price:null,note:'Çikolata, çilek, vanilya'},{name:'Cool Lime',price:null},
-    {name:'Çarkıfelek-Lime',price:null,note:'Orman meyveleri ve limon'}]},
+    {name:'Milkshake',price:190,note:'Çikolata, çilek, vanilya'},{name:'Cool Lime',price:190},
+    {name:'Çarkıfelek-Lime',price:190,note:'Orman meyveleri ve limon'}]},
   { id:'tatlilar-cerez', title:'Tatlılar & Çerez', photo:'assets/category-desserts.jpg', items:[
     {name:'Profiterol',price:190},{name:'Magnolya',price:190},{name:'Karışık Çerez',price:250},{name:'Cips',price:150}]},
   { id:'tost-gozleme', title:'Tost & Gözleme', photo:'assets/category-toast-patso.jpg', items:[
@@ -82,17 +82,22 @@ function renderMenu(){
   summaryEl.textContent=query?`${visibleProducts} eşleşen ürün`:`${MENU.length} kategori • ${totalProducts} ürün`;
   if(activeCategoryId==='all'&&!query){menuRootEl.innerHTML='';return}
   if(!categories.length){menuRootEl.innerHTML='<div class="empty-state"><strong>Aradığınızı bulamadık.</strong>Başka bir ürün adı veya içerik deneyebilirsiniz.</div>';return}
-  menuRootEl.innerHTML=categories.map(category=>`<article class="menu-category" id="${category.id}"><header class="menu-head"><img src="${category.photo}" alt="" loading="lazy"><h3>${category.title}</h3><span class="item-count">${category.items.length} ürün</span></header><div class="item-list">${category.items.map(item=>`<div class="item-row"><div><div class="item-name">${item.name}</div>${item.note?`<div class="item-note">${item.note}</div>`:''}</div><div class="item-price${item.price===null?' price-pending':''}">${formatPrice(item.price)}</div></div>`).join('')}</div></article>`).join('');
+  const backButton=activeCategoryId!=='all'?'<button class="menu-back" type="button" data-menu-back><span aria-hidden="true">←</span> Kategorilere dön</button>':'';
+  menuRootEl.innerHTML=backButton+categories.map(category=>`<article class="menu-category" id="${category.id}"><header class="menu-head"><img src="${category.photo}" alt="" loading="lazy"><h3>${category.title}</h3><span class="item-count">${category.items.length} ürün</span></header><div class="item-list">${category.items.map(item=>`<div class="item-row"><div><div class="item-name">${item.name}</div>${item.note?`<div class="item-note">${item.note}</div>`:''}</div><div class="item-price${item.price===null?' price-pending':''}">${formatPrice(item.price)}</div></div>`).join('')}</div></article>`).join('');
 }
-function selectCategory(categoryId,shouldScroll=true){
+function selectCategory(categoryId,{shouldScroll=true,historyMode='push'}={}){
   activeCategoryId=MENU.some(category=>category.id===categoryId)?categoryId:'all';renderNavigation();renderMenu();
-  const url=new URL(window.location.href);activeCategoryId==='all'?url.searchParams.delete('cat'):url.searchParams.set('cat',activeCategoryId);window.history.replaceState({},'',url);
+  const url=new URL(window.location.href);activeCategoryId==='all'?url.searchParams.delete('cat'):url.searchParams.set('cat',activeCategoryId);
+  if(historyMode==='push'&&url.href!==window.location.href)window.history.pushState({category:activeCategoryId},'',url);
+  if(historyMode==='replace')window.history.replaceState({category:activeCategoryId},'',url);
   if(shouldScroll&&activeCategoryId!=='all')menuRootEl.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function handleCategoryClick(event){const button=event.target.closest('[data-category]');if(!button)return;query='';searchInputEl.value='';selectCategory(button.dataset.category)}
 gridEl.addEventListener('click',handleCategoryClick);tabsEl.addEventListener('click',handleCategoryClick);
+menuRootEl.addEventListener('click',event=>{if(!event.target.closest('[data-menu-back]'))return;query='';searchInputEl.value='';selectCategory('all');document.getElementById('menu-title').scrollIntoView({behavior:'smooth',block:'start'})});
 searchInputEl.addEventListener('input',()=>{query=searchInputEl.value.trim();if(query)activeCategoryId='all';renderNavigation();renderMenu()});
-clearBtnEl.addEventListener('click',()=>{query='';searchInputEl.value='';selectCategory('all',false);searchInputEl.focus()});
+clearBtnEl.addEventListener('click',()=>{query='';searchInputEl.value='';selectCategory('all',{shouldScroll:false});searchInputEl.focus()});
+window.addEventListener('popstate',()=>{query='';searchInputEl.value='';selectCategory(new URLSearchParams(window.location.search).get('cat')||'all',{shouldScroll:false,historyMode:'none'})});
 window.addEventListener('scroll',()=>toTopEl.classList.toggle('visible',window.scrollY>650),{passive:true});
 toTopEl.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-renderCategoryCards();selectCategory(new URLSearchParams(window.location.search).get('cat')||'all',false);
+renderCategoryCards();selectCategory(new URLSearchParams(window.location.search).get('cat')||'all',{shouldScroll:false,historyMode:'replace'});
