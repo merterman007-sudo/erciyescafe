@@ -73,7 +73,7 @@
   {
     id: 'tost-patso',
     title: 'Tost & Patso',
-    photo: 'assets/tostlar.png',
+    photo: 'assets/tostlar-menu.jpg',
     items: [
       { name: 'Kaşarlı Tost', price: 180, note: 'Patates ile servis edilir' },
       { name: 'Sucuk Kaşarlı Tost', price: 200, note: 'Patates ile servis edilir' },
@@ -86,7 +86,7 @@
   {
     id: 'gozlemeler',
     title: 'Gözlemeler',
-    photo: 'assets/gozlemeler.png',
+    photo: 'assets/gozlemeler-menu.jpg',
     items: [
       { name: 'Kaşarlı Gözleme', price: 230, note: 'Patates ile servis edilir' },
       { name: 'Sucuk-Kaşar Gözleme', price: 230, note: 'Patates ile servis edilir' },
@@ -107,7 +107,7 @@
   {
     id: 'ana-yemekler-hamburger',
     title: 'Ana Yemekler & Hamburger',
-    photo: 'assets/izgaralar.png',
+    photo: 'assets/izgaralar-menu.jpg',
     items: [
       { name: 'Et Burger', price: 340, note: 'Yoğurt, dana köfte, cheddar peyniri, yeşillik, domates, burger dip sos, patates kızartması' },
       { name: 'Tavuk Burger', price: 270, note: 'Yoğurt, tavuk burger, sos, soğan halkası, domates, yeşillik, patates kızartması' },
@@ -122,154 +122,120 @@
   }
 ];
 
-const showcaseEl = document.querySelector('.category-showcase');
-const photoCategoryGridEl = document.getElementById('photo-category-grid');
-const menuPanelEl = document.getElementById('menu-panel');
+const gridEl = document.getElementById('photo-category-grid');
+const tabsEl = document.getElementById('category-tabs-inner');
 const menuRootEl = document.getElementById('menu-root');
 const searchInputEl = document.getElementById('search-input');
 const clearBtnEl = document.getElementById('clear-btn');
-
-let activeCategoryId = null;
+const summaryEl = document.getElementById('menu-summary');
+const toTopEl = document.getElementById('to-top');
+let activeCategoryId = 'all';
 let query = '';
 
-const formatPrice = (price) => `${Number(price).toLocaleString('tr-TR')} TL`;
+const totalProducts = MENU.reduce((sum, category) => sum + category.items.length, 0);
+const formatPrice = (price) => `${Number(price).toLocaleString('tr-TR')} ₺`;
+const normalize = (value) => value.toLocaleLowerCase('tr-TR');
 
-function getCategoryFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const cat = params.get('cat');
-  if (!cat) return null;
-  return MENU.some((category) => category.id === cat) ? cat : null;
-}
-
-function setCategoryInUrl(categoryId, options = {}) {
-  const { replace = false } = options;
-  const url = new URL(window.location.href);
-
-  if (categoryId) {
-    url.searchParams.set('cat', categoryId);
+function categoryButton(category, kind) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.category = category.id;
+  if (kind === 'tab') {
+    button.className = `category-tab${activeCategoryId === category.id ? ' active' : ''}`;
+    button.textContent = category.title;
+    button.setAttribute('aria-pressed', String(activeCategoryId === category.id));
   } else {
-    url.searchParams.delete('cat');
+    button.className = 'photo-cat-btn';
+    button.setAttribute('aria-label', `${category.title}, ${category.items.length} ürün`);
+    button.innerHTML = `<img src="${category.photo}" alt="" loading="lazy"><span class="photo-cat-content"><span><span class="photo-cat-title">${category.title}</span><span class="photo-cat-count">${category.items.length} ürün</span></span><span class="photo-cat-arrow" aria-hidden="true">→</span></span>`;
   }
-
-  const method = replace ? 'replaceState' : 'pushState';
-  window.history[method]({ cat: categoryId || null }, '', url);
+  return button;
 }
 
-function createPhotoCategoryButtons() {
-  photoCategoryGridEl.innerHTML = '';
-
-  for (const category of MENU) {
-    const card = document.createElement('button');
-    card.className = 'photo-cat-btn';
-    card.dataset.category = category.id;
-    card.innerHTML = `
-      <img src="${category.photo}" alt="${category.title}" />
-      <span class="photo-cat-title">${category.title}</span>
-    `;
-    photoCategoryGridEl.appendChild(card);
-  }
+function renderNavigation() {
+  tabsEl.innerHTML = '';
+  const all = document.createElement('button');
+  all.type = 'button';
+  all.dataset.category = 'all';
+  all.className = `category-tab${activeCategoryId === 'all' ? ' active' : ''}`;
+  all.textContent = 'Tüm Menü';
+  all.setAttribute('aria-pressed', String(activeCategoryId === 'all'));
+  tabsEl.appendChild(all);
+  MENU.forEach((category) => tabsEl.appendChild(categoryButton(category, 'tab')));
 }
 
-function getActiveCategory() {
-  return MENU.find((category) => category.id === activeCategoryId) || null;
+function renderCategoryCards() {
+  gridEl.innerHTML = '';
+  MENU.forEach((category) => gridEl.appendChild(categoryButton(category, 'card')));
 }
 
-function getFilteredItems(items) {
-  if (!query) return items;
-  const needle = query.toLowerCase();
-  return items.filter((item) => item.name.toLowerCase().includes(needle));
-}
-
-function renderHome() {
-  showcaseEl.classList.remove('is-hidden');
-  menuPanelEl.classList.add('is-hidden');
-  menuRootEl.innerHTML = '';
-  query = '';
-  searchInputEl.value = '';
-}
-
-function renderByRoute() {
-  activeCategoryId = getCategoryFromUrl();
-  if (activeCategoryId) {
-    renderMenu();
-  } else {
-    renderHome();
-  }
+function matchingCategories() {
+  const needle = normalize(query);
+  const categories = activeCategoryId === 'all' ? MENU : MENU.filter((category) => category.id === activeCategoryId);
+  return categories.map((category) => ({
+    ...category,
+    items: category.items.filter((item) => !needle || normalize(`${item.name} ${item.note || ''}`).includes(needle))
+  })).filter((category) => category.items.length);
 }
 
 function renderMenu() {
-  const category = getActiveCategory();
-  if (!category) {
-    renderHome();
+  const categories = matchingCategories();
+  const visibleProducts = categories.reduce((sum, category) => sum + category.items.length, 0);
+  gridEl.classList.toggle('is-hidden', activeCategoryId !== 'all' || Boolean(query));
+  clearBtnEl.classList.toggle('visible', Boolean(query));
+  summaryEl.textContent = query ? `${visibleProducts} eşleşen ürün` : `${MENU.length} kategori • ${totalProducts} ürün`;
+
+  if (activeCategoryId === 'all' && !query) {
+    menuRootEl.innerHTML = '';
     return;
   }
-
-  showcaseEl.classList.add('is-hidden');
-  menuPanelEl.classList.remove('is-hidden');
-
-  const filteredItems = getFilteredItems(category.items);
-
-  if (!filteredItems.length) {
-    menuRootEl.innerHTML = '<div class="empty-state">Bu kategoride aramana uygun ürün bulunamadı.</div>';
+  if (!categories.length) {
+    menuRootEl.innerHTML = `<div class="empty-state"><strong>Aradığınızı bulamadık.</strong>Başka bir ürün adı veya içerik deneyebilirsiniz.</div>`;
     return;
   }
-
-  const itemsMarkup = filteredItems
-    .map((item) => {
-      const noteMarkup = item.note ? `<div class="item-note">${item.note}</div>` : '';
-      return `
-        <div class="item-row">
-          <div>
-            <div class="item-name">${item.name}</div>
-            ${noteMarkup}
-          </div>
-          <div class="item-price">${formatPrice(item.price)}</div>
-        </div>
-      `;
-    })
-    .join('');
-
-  menuRootEl.innerHTML = `
-    <article class="menu-category">
-      <div class="menu-head">
-        <h3>${category.title}</h3>
-        <span class="item-count">${filteredItems.length} ürün</span>
-      </div>
-      <div class="item-list">${itemsMarkup}</div>
+  menuRootEl.innerHTML = categories.map((category) => `
+    <article class="menu-category" id="${category.id}">
+      <header class="menu-head">
+        <img src="${category.photo}" alt="" loading="lazy">
+        <h3>${category.title}</h3><span class="item-count">${category.items.length} ürün</span>
+      </header>
+      <div class="item-list">${category.items.map((item) => `
+        <div class="item-row"><div><div class="item-name">${item.name}</div>${item.note ? `<div class="item-note">${item.note}</div>` : ''}</div><div class="item-price">${formatPrice(item.price)}</div></div>
+      `).join('')}</div>
     </article>
-  `;
+  `).join('');
 }
 
-photoCategoryGridEl.addEventListener('click', (event) => {
-  const target = event.target;
-  if (!(target instanceof Element)) return;
-  const button = target.closest('.photo-cat-btn');
-  if (!(button instanceof HTMLButtonElement)) return;
-
-  const next = button.dataset.category;
-  if (!next) return;
-
-  setCategoryInUrl(next);
-  renderByRoute();
-});
-
-searchInputEl.addEventListener('input', (event) => {
-  const target = event.target;
-  if (!(target instanceof HTMLInputElement)) return;
-  query = target.value.trim();
+function selectCategory(categoryId, shouldScroll = true) {
+  activeCategoryId = MENU.some((category) => category.id === categoryId) ? categoryId : 'all';
+  renderNavigation();
   renderMenu();
-});
+  const url = new URL(window.location.href);
+  activeCategoryId === 'all' ? url.searchParams.delete('cat') : url.searchParams.set('cat', activeCategoryId);
+  window.history.replaceState({}, '', url);
+  if (shouldScroll && activeCategoryId !== 'all') document.getElementById('menu-root').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
-clearBtnEl.addEventListener('click', () => {
+function handleCategoryClick(event) {
+  const button = event.target.closest('[data-category]');
+  if (!button) return;
   query = '';
   searchInputEl.value = '';
+  selectCategory(button.dataset.category);
+}
+
+gridEl.addEventListener('click', handleCategoryClick);
+tabsEl.addEventListener('click', handleCategoryClick);
+searchInputEl.addEventListener('input', () => {
+  query = searchInputEl.value.trim();
+  if (query) activeCategoryId = 'all';
+  renderNavigation();
   renderMenu();
 });
+clearBtnEl.addEventListener('click', () => { query = ''; searchInputEl.value = ''; selectCategory('all', false); searchInputEl.focus(); });
+window.addEventListener('scroll', () => toTopEl.classList.toggle('visible', window.scrollY > 650), { passive: true });
+toTopEl.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-window.addEventListener('popstate', () => {
-  renderByRoute();
-});
-
-createPhotoCategoryButtons();
-setCategoryInUrl(getCategoryFromUrl(), { replace: true });
-renderByRoute();
+renderCategoryCards();
+const initialCategory = new URLSearchParams(window.location.search).get('cat') || 'all';
+selectCategory(initialCategory, false);

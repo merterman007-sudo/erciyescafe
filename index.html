@@ -1,68 +1,71 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111827" />
-  <title>Erciyes Cafe QR Menü</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#132119" />
+  <meta name="description" content="Erciyes Cafe'nin güncel yiyecek, içecek ve tatlı menüsü. Ürünleri inceleyin, fiyatları görün." />
+  <meta property="og:title" content="Erciyes Cafe • Güncel Menü" />
+  <meta property="og:description" content="Kahveden ana yemeğe, Erciyes Cafe'nin güncel menüsünü keşfedin." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://cafeerciyes.com/assets/coffee.jpg" />
+  <meta property="og:url" content="https://cafeerciyes.com/" />
+  <title>Erciyes Cafe • Güncel Menü</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="bg-orb orb-1" aria-hidden="true"></div>
-  <div class="bg-orb orb-2" aria-hidden="true"></div>
-
-  <div class="side-photo left" aria-hidden="true">
-    <img src="assets/salad.jpg" alt="" />
-  </div>
-  <div class="side-photo right" aria-hidden="true">
-    <img src="assets/pasta.jpg" alt="" />
-  </div>
-
-  <header class="hero container">
-    <div class="brand-block">
-      <div class="brand-top">
-        <img class="brand-logo" src="assets/mahalle-logo.png" alt="Erciyes Cafe Logo" onerror="this.style.display='none'" />
-        <div>
-          <p class="kicker">ERCİYES CAFE</p>
-          <p class="brand-slogan">KAHVE • NARGİLE • ÇAY</p>
-        </div>
-      </div>
-      <h1>ERCİYES QR MENÜ</h1>
-      <p class="hero-copy">Sıcak-soğuk içeceklerden tatlılara ve ana yemeklere kadar tüm ürünler tek ekranda.</p>
-      <div class="meta-row">
-        <span>08:00 - 01:00</span>
-        <span>Masaya Servis</span>
-        <span>Fiyatlara KDV Dahil</span>
-      </div>
-    </div>
-
-    <div class="hero-media">
-      <img src="assets/coffee.jpg" alt="Erciyes Cafe kahve sunumu" />
-      <div class="media-badge">Yeni Fiyat Listesi</div>
+  <a class="skip-link" href="#menu-root">Menüye geç</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="./" aria-label="Erciyes Cafe ana sayfa">
+        <span class="wordmark-mark">E</span>
+        <span><strong>Erciyes</strong><small>Cafe &amp; Lounge</small></span>
+      </a>
+      <div class="open-pill"><span></span> Bugün 08:00–01:00</div>
     </div>
   </header>
-
-  <section class="container category-showcase" aria-label="Kategori seçimi">
-    <div id="photo-category-grid" class="photo-category-grid"></div>
-  </section>
-
-  <main class="container main-grid">
-    <section id="menu-panel" class="content is-hidden">
-      <div class="toolbar glass">
-        <input id="search-input" type="search" placeholder="Ürün ara: latte, kola, makarna..." aria-label="Ürün ara" />
-        <button id="clear-btn" type="button">Temizle</button>
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy-block">
+          <p class="eyebrow">ERCİYES CAFE • GÜNCEL MENÜ</p>
+          <h1>Keyfinize eşlik eden <em>lezzetler.</em></h1>
+          <p class="hero-copy">Özenle hazırlanan kahveler, doyurucu tabaklar ve tatlı molalar. Aradığınız lezzeti hızlıca bulun.</p>
+          <div class="service-notes"><span>Masaya servis</span><span>Fiyatlara KDV dahil</span></div>
+        </div>
+        <div class="hero-photo">
+          <img src="assets/coffee.jpg" alt="Erciyes Cafe'de özenle hazırlanmış kahve" fetchpriority="high" />
+          <div class="hero-card"><small>Bir fincan mola</small><strong>Kahven hazır.</strong></div>
+        </div>
       </div>
-      <div id="menu-root" class="menu-root"></div>
+    </section>
+    <section class="menu-section" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">NE ARAMIŞTINIZ?</p><h2 id="menu-title">Menüyü keşfedin</h2></div>
+          <p id="menu-summary" class="menu-summary"></p>
+        </div>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Tüm menüde ara… ör. latte, burger" aria-label="Tüm menüde ürün ara" />
+          <button id="clear-btn" class="clear-btn" type="button" aria-label="Aramayı temizle">Temizle</button>
+        </div>
+        <nav class="category-tabs" aria-label="Menü kategorileri"><div id="category-tabs-inner" class="category-tabs-inner"></div></nav>
+        <div id="photo-category-grid" class="photo-category-grid" aria-label="Kategori kartları"></div>
+        <section id="menu-panel" class="menu-panel" aria-live="polite"><div id="menu-root" class="menu-root"></div></section>
+      </div>
     </section>
   </main>
-
-  <footer class="container footer">
-    <p>Erciyes Cafe Menü • Son güncelleme: Mayıs 2026</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="wordmark footer-brand"><span class="wordmark-mark">E</span><span><strong>Erciyes</strong><small>Cafe &amp; Lounge</small></span></div>
+      <p>Afiyet olsun. Fiyatlarımız TL'dir ve KDV dahildir.</p><p>© 2026 Erciyes Cafe</p>
+    </div>
   </footer>
-
+  <button id="to-top" class="to-top" type="button" aria-label="Sayfanın başına dön">↑</button>
   <script src="app.js"></script>
 </body>
 </html>
