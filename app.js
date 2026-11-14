@@ -1,7 +1,7 @@
 const MENU = [
   { id:'sicak-icecekler', title:'Sıcak İçecekler', photo:'assets/category-hot-drinks.jpg', items:[
     {name:'Çay',price:30},{name:'Fincan Çay',price:40},{name:'Oralet',price:30,note:'Kivi, karadut, portakal, muz'},
-    {name:'Ballı Süt',price:150},{name:'Sıcak Çikolata',price:140},{name:'Sütlü Sahlep',price:140}]},
+    {name:'Ballı Süt',price:150},{name:'Sıcak Çikolata',price:150},{name:'Sütlü Sahlep',price:150}]},
   { id:'bitki-caylari', title:'Bitki Çayları', photo:'assets/category-hot-drinks.jpg', items:[
     {name:'Ihlamur',price:140},{name:'Kış Çayı',price:140},{name:'Yeşil Çay',price:140}]},
   { id:'sicak-kahveler', title:'Sıcak Kahveler', photo:'assets/category-hot-drinks.jpg', items:[
@@ -12,7 +12,7 @@ const MENU = [
     {name:'Milkshake',price:190,note:'Çikolata, çilek, vanilya'},{name:'Cool Lime',price:190},
     {name:'Çarkıfelek-Lime',price:190,note:'Orman meyveleri ve limon'}]},
   { id:'tatlilar-cerez', title:'Tatlılar & Çerez', photo:'assets/category-desserts.jpg', items:[
-    {name:'Profiterol',price:190},{name:'Magnolya',price:190},{name:'Karışık Çerez',price:250},{name:'Cips',price:150}]},
+    {name:'Profiterol',price:220},{name:'Magnolya',price:220},{name:'Karışık Çerez',price:250},{name:'Cips',price:150}]},
   { id:'tost-gozleme', title:'Tost & Gözleme', photo:'assets/category-toast-patso.jpg', items:[
     {name:'Kaşarlı Tost',price:190},{name:'Çift Kaşarlı Tost',price:250},{name:'Sucuk Kaşarlı Tost',price:230},
     {name:'Mix Tost',price:240,note:'Biber, domates'},{name:'Kaşarlı Gözleme',price:240},{name:'Sucuk Kaşarlı Gözleme',price:240},
@@ -20,10 +20,10 @@ const MENU = [
   { id:'aperatifler', title:'Aperatifler & Atıştırmalıklar', photo:'assets/category-snacks.jpg', items:[
     {name:'Patates Kızartması',price:170},{name:'Soğan Halkası',price:170},
     {name:'Atıştırmalık Tabağı',price:440,note:'Soğan halkası, sosis, nugget, patates'},
-    {name:'Sigara Böreği',price:240},{name:'Tavuk Tenders',price:320}]},
+    {name:'Sigara Böreği',price:240},{name:'Cordon Blue',price:370}]},
   { id:'ana-yemekler', title:'Ana Yemekler', photo:'assets/category-main-dishes.jpg', items:[
-    {name:'Barbekü Soslu Tavuk',price:370},{name:'Soya Soslu Tavuk',price:370},{name:'Köri Soslu Tavuk',price:370},
-    {name:'Tavuk Izgara',price:320},{name:'Mantı',price:350},{name:'Izgara Köfte',price:430}]},
+    {name:'Barbekü Soslu Tavuk',price:400},{name:'Soya Soslu Tavuk',price:400},{name:'Köri Soslu Tavuk',price:400},
+    {name:'Tavuk Izgara',price:360},{name:'Mantı',price:350},{name:'Izgara Köfte',price:430}]},
   { id:'burgerler', title:'Burgerler', photo:'assets/category-main-dishes.jpg', items:[
     {name:'Et Burger',price:380},{name:'Tavuk Burger',price:300}]},
   { id:'makarnalar', title:'Makarnalar', photo:'assets/pasta.jpg', items:[
