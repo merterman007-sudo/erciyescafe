@@ -1,6 +1,6 @@
 const MENU = [
   { id:'sicak-icecekler', title:'Sıcak İçecekler', photo:'assets/category-hot-drinks.jpg', items:[
-    {name:'Çay',price:30},{name:'Fincan Çay',price:40},{name:'Oralet',price:30,note:'Kivi, karadut, portakal, muz'},
+    {name:'Çay',price:35},{name:'Fincan Çay',price:50},{name:'Oralet',price:35,note:'Kivi, karadut, portakal, muz'},
     {name:'Ballı Süt',price:150},{name:'Sıcak Çikolata',price:150},{name:'Sütlü Sahlep',price:150}]},
   { id:'bitki-caylari', title:'Bitki Çayları', photo:'assets/category-hot-drinks.jpg', items:[
     {name:'Ihlamur',price:140},{name:'Kış Çayı',price:140},{name:'Yeşil Çay',price:140}]},
@@ -15,8 +15,8 @@ const MENU = [
     {name:'Profiterol',price:220},{name:'Magnolya',price:220},{name:'Karışık Çerez',price:250},{name:'Cips',price:150}]},
   { id:'tost-gozleme', title:'Tost & Gözleme', photo:'assets/category-toast-patso.jpg', items:[
     {name:'Kaşarlı Tost',price:190},{name:'Çift Kaşarlı Tost',price:250},{name:'Sucuk Kaşarlı Tost',price:230},
-    {name:'Mix Tost',price:240,note:'Biber, domates'},{name:'Kaşarlı Gözleme',price:240},{name:'Sucuk Kaşarlı Gözleme',price:240},
-    {name:'Beyaz Peynirli Gözleme',price:240},{name:'Mix Gözleme',price:260}]},
+    {name:'Mix Tost',price:240,note:'Biber, domates'},{name:'Kaşarlı Gözleme',price:260},{name:'Sucuk Kaşarlı Gözleme',price:260},
+    {name:'Beyaz Peynirli Gözleme',price:260},{name:'Mix Gözleme',price:280}]},
   { id:'aperatifler', title:'Aperatifler & Atıştırmalıklar', photo:'assets/category-snacks.jpg', items:[
     {name:'Patates Kızartması',price:170},{name:'Soğan Halkası',price:170},
     {name:'Atıştırmalık Tabağı',price:440,note:'Soğan halkası, sosis, nugget, patates'},
@@ -32,8 +32,8 @@ const MENU = [
     {name:'Patso',price:180},{name:'Sosisli Patso',price:230},{name:'Kombo Patso',price:260},
     {name:'Beyaz Peynirli Sandviç',price:230},{name:'Ton Balıklı Sandviç',price:300}]},
   { id:'soguk-icecekler', title:'Soğuk İçecekler', photo:'assets/category-cold-drinks.jpg', items:[
-    {name:'Su',price:30},{name:'Coca-Cola',price:90},{name:'Fanta',price:90},{name:'Sprite',price:90},{name:'Ice Tea',price:90},
-    {name:'Cappy',price:90},{name:'Red Bull',price:150},{name:'Ayran',price:70},{name:'Limonata',price:80},
+    {name:'Su',price:30},{name:'Coca-Cola',price:100},{name:'Fanta',price:100},{name:'Sprite',price:100},{name:'Ice Tea',price:100},
+    {name:'Cappy',price:100},{name:'Red Bull',price:150},{name:'Ayran',price:70},{name:'Limonata',price:80},
     {name:'Churchill',price:125},{name:'Soda',price:70},{name:'Meyveli Soda',price:80}]},
   { id:'nargile', title:'Nargile', photo:'assets/category-hookah.jpg', items:[
     {name:'Üzüm',price:400},{name:'Çift Elma-Anason',price:400},{name:'Nane',price:400},{name:'Dejavu',price:400},
