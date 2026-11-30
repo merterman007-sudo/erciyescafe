@@ -1,34 +1,34 @@
 const MENU = [
-  { id:'sicak-icecekler', title:'Sıcak İçecekler', photo:'assets/category-hot-drinks.jpg', items:[
+  { id:'sicak-icecekler', title:'Sıcak İçecekler', photo:'assets/hot-drinks-menu.jpg', items:[
     {name:'Çay',price:35},{name:'Fincan Çay',price:50},{name:'Oralet',price:35,note:'Kivi, karadut, portakal, muz'},
     {name:'Ballı Süt',price:150},{name:'Sıcak Çikolata',price:150},{name:'Sütlü Sahlep',price:150}]},
-  { id:'bitki-caylari', title:'Bitki Çayları', photo:'assets/category-hot-drinks.jpg', items:[
+  { id:'bitki-caylari', title:'Bitki Çayları', photo:'assets/herbal-teas-menu.jpg', items:[
     {name:'Ihlamur',price:140},{name:'Kış Çayı',price:140},{name:'Yeşil Çay',price:140}]},
-  { id:'sicak-kahveler', title:'Sıcak Kahveler', photo:'assets/category-hot-drinks.jpg', items:[
+  { id:'sicak-kahveler', title:'Sıcak Kahveler', photo:'assets/hot-coffees-menu.jpg', items:[
     {name:'Türk Kahvesi',price:90},{name:'Double Türk Kahvesi',price:140},{name:'Menengiç Kahvesi',price:130},
     {name:'Espresso',price:120},{name:'Double Espresso',price:180},{name:'Latte',price:150},{name:'Cappuccino',price:150}]},
-  { id:'soguk-kahveler', title:'Soğuk Kahveler & Serinleten Lezzetler', photo:'assets/category-iced-coffee.jpg', items:[
+  { id:'soguk-kahveler', title:'Soğuk Kahveler & Serinleten Lezzetler', photo:'assets/iced-coffees-refreshers-menu.jpg', items:[
     {name:'Ice Americano',price:170},{name:'Ice Latte',price:170},{name:'Ice Karamel Latte',price:195},
     {name:'Milkshake',price:190,note:'Çikolata, çilek, vanilya'},{name:'Cool Lime',price:190},
     {name:'Çarkıfelek-Lime',price:190,note:'Orman meyveleri ve limon'}]},
-  { id:'tatlilar-cerez', title:'Tatlılar & Çerez', photo:'assets/category-desserts.jpg', items:[
+  { id:'tatlilar-cerez', title:'Tatlılar & Çerez', photo:'assets/desserts-nuts-menu.jpg', items:[
     {name:'Profiterol',price:220},{name:'Magnolya',price:220},{name:'Karışık Çerez',price:250},{name:'Cips',price:150}]},
-  { id:'tost-gozleme', title:'Tost & Gözleme', photo:'assets/category-toast-patso.jpg', items:[
+  { id:'tost-gozleme', title:'Tost & Gözleme', photo:'assets/toast-gozleme-menu.jpg', items:[
     {name:'Kaşarlı Tost',price:190},{name:'Çift Kaşarlı Tost',price:250},{name:'Sucuk Kaşarlı Tost',price:230},
     {name:'Mix Tost',price:240,note:'Biber, domates'},{name:'Kaşarlı Gözleme',price:260},{name:'Sucuk Kaşarlı Gözleme',price:260},
     {name:'Beyaz Peynirli Gözleme',price:260},{name:'Mix Gözleme',price:280}]},
-  { id:'aperatifler', title:'Aperatifler & Atıştırmalıklar', photo:'assets/category-snacks.jpg', items:[
+  { id:'aperatifler', title:'Aperatifler & Atıştırmalıklar', photo:'assets/appetizers-menu.jpg', items:[
     {name:'Patates Kızartması',price:170},{name:'Soğan Halkası',price:170},
     {name:'Atıştırmalık Tabağı',price:440,note:'Soğan halkası, sosis, nugget, patates'},
     {name:'Sigara Böreği',price:240},{name:'Cordon Blue',price:370}]},
-  { id:'ana-yemekler', title:'Ana Yemekler', photo:'assets/category-main-dishes.jpg', items:[
+  { id:'ana-yemekler', title:'Ana Yemekler', photo:'assets/mains-menu.jpg', items:[
     {name:'Barbekü Soslu Tavuk',price:400},{name:'Soya Soslu Tavuk',price:400},{name:'Köri Soslu Tavuk',price:400},
     {name:'Tavuk Izgara',price:360},{name:'Mantı',price:350},{name:'Izgara Köfte',price:430}]},
-  { id:'burgerler', title:'Burgerler', photo:'assets/category-main-dishes.jpg', items:[
+  { id:'burgerler', title:'Burgerler', photo:'assets/burgers-menu.jpg', items:[
     {name:'Et Burger',price:380},{name:'Tavuk Burger',price:300}]},
-  { id:'makarnalar', title:'Makarnalar', photo:'assets/pasta.jpg', items:[
+  { id:'makarnalar', title:'Makarnalar', photo:'assets/penne-menu.jpg', items:[
     {name:'Kremalı Kekikli Penne',price:260},{name:'Penne Arabiata',price:260},{name:'Pesto Soslu Penne',price:290},{name:'Kaşar-Salça Penne',price:260}]},
-  { id:'sandvicler', title:'Sandviçler', photo:'assets/category-toast-patso.jpg', items:[
+  { id:'sandvicler', title:'Sandviçler', photo:'assets/sandwiches-menu.jpg', items:[
     {name:'Patso',price:180},{name:'Sosisli Patso',price:230},{name:'Kombo Patso',price:260},
     {name:'Beyaz Peynirli Sandviç',price:230},{name:'Ton Balıklı Sandviç',price:300}]},
   { id:'soguk-icecekler', title:'Soğuk İçecekler', photo:'assets/category-cold-drinks.jpg', items:[
@@ -40,7 +40,7 @@ const MENU = [
     {name:'Pişmiş Şeftali',price:400},{name:'Turkish Mastic',price:400},{name:'Love 66',price:400},{name:'Portakal',price:400},
     {name:'Kavun',price:400},{name:'Elma',price:400},{name:'Plombir',price:400},{name:'Mango',price:400},
     {name:'Karpuz',price:400},{name:'Çilek',price:400}]},
-  { id:'special-nargile', title:'Special Nargile', photo:'assets/category-hookah.jpg', items:[
+  { id:'special-nargile', title:'Special Nargile', photo:'assets/special-hookah-menu.jpg', items:[
     {name:'Detox',price:450},{name:'Cola Bombası',price:450},{name:'MixBomb',price:450}]}
 ];
 
